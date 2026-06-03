@@ -1,0 +1,13 @@
+<article class="blog-card">
+  {% if blog.cover_image %}
+    <img src="{{ blog.cover_image }}" alt="{{ blog.title }}">
+  {% else %}
+    <div class="placeholder"></div>
+  {% endif %}
+  <div class="blog-card-body">
+    <p class="meta">{{ blog.author_name or "Author" }}</p>
+    <h2>{{ blog.title }}</h2>
+    <p>{{ blog.excerpt }}</p>
+    <a class="button primary small" href="{{ url_for('blogs.blog_detail', slug=blog.slug) }}">Read blog</a>
+  </div>
+</article>

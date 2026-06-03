@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ blog.title }} | Python CMS Blog{% endblock %}
+
+{% block content %}
+<article class="article">
+  {% if blog.cover_image %}
+    <img class="cover" src="{{ blog.cover_image }}" alt="{{ blog.title }}">
+  {% endif %}
+  <p class="eyebrow">{{ blog.author_name or "Author" }}</p>
+  <h1>{{ blog.title }}</h1>
+  <p class="lead">{{ blog.excerpt }}</p>
+  <div class="article-body">{{ blog.content | safe }}</div>
+
+  {% if blog.sections %}
+    <div class="sections">
+      {% for section in blog.sections %}
+        {% if section.type == "heading" %}
+          <h2>{{ section.content }}</h2>
+        {% elif section.type == "image" %}
+          <img class="section-image" src="{{ section.content }}" alt="">
+        {% elif section.type == "quote" %}
+          <blockquote>{{ section.content }}</blockquote>
+        {% else %}
+          <p>{{ section.content }}</p>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</article>
+{% endblock %}

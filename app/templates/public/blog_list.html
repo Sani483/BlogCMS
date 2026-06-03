@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Blogs | Python CMS Blog{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="page-heading">
+    <h1>Blogs</h1>
+    <p>Published articles from the CMS database.</p>
+  </div>
+  {% if blogs %}
+    <div class="card-grid">
+      {% for blog in blogs %}
+        {% include "public/partials/blog_card.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No published blogs yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

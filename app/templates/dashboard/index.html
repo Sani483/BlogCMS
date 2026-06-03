@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Python CMS Blog{% endblock %}
+
+{% block content %}
+<section class="dashboard">
+  <div class="dashboard-heading">
+    <div>
+      <p class="eyebrow">Admin panel</p>
+      <h1>Dashboard</h1>
+    </div>
+    <a class="button primary" href="{{ url_for('blogs.create_blog') }}">Create blog</a>
+  </div>
+
+  {% if blogs %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Author</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for blog in blogs %}
+            <tr>
+              <td>{{ blog.title }}</td>
+              <td>{{ blog.status }}</td>
+              <td>{{ blog.author_name or "Author" }}</td>
+              <td class="row-actions">
+                <a class="button light small" href="{{ url_for('blogs.edit_blog', blog_id=blog._id) }}">Edit</a>
+                <form method="post" action="{{ url_for('blogs.delete_blog', blog_id=blog._id) }}" onsubmit="return confirm('Delete this blog?')">
+                  <button class="button danger small" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty">No blogs yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

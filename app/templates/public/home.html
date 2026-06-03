@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Python CMS Blog{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Python Full Stack CMS</p>
+    <h1>Build, publish, and manage blog content with Flask.</h1>
+    <p class="lead">This internship project shows authentication, dashboard CRUD, MongoDB storage, image uploads, and public blog pages using Python.</p>
+    <div class="actions">
+      <a class="button primary" href="{{ url_for('blogs.blog_list') }}">View blogs</a>
+      <a class="button light" href="{{ url_for('blogs.dashboard') }}">Open dashboard</a>
+    </div>
+  </div>
+  <div class="feature-panel">
+    <div>Authentication</div>
+    <div>Blog CRUD</div>
+    <div>MongoDB</div>
+    <div>Dashboard</div>
+    <div>Image upload</div>
+    <div>Drag-drop blocks</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <h2>Latest blogs</h2>
+    <a href="{{ url_for('blogs.blog_list') }}">See all</a>
+  </div>
+  {% if blogs %}
+    <div class="card-grid">
+      {% for blog in blogs %}
+        {% include "public/partials/blog_card.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No published blogs yet. Login and create your first post.</p>
+  {% endif %}
+</section>
+{% endblock %}

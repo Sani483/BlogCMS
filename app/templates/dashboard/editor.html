@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{% if blog %}Edit{% else %}Create{% endif %} Blog | Python CMS Blog{% endblock %}
+
+{% block content %}
+<section class="editor">
+  <div class="dashboard-heading">
+    <div>
+      <p class="eyebrow">CMS editor</p>
+      <h1>{% if blog %}Edit blog{% else %}Create blog{% endif %}</h1>
+    </div>
+    <a class="button light" href="{{ url_for('blogs.dashboard') }}">Back</a>
+  </div>
+
+  <form class="editor-form" method="post" enctype="multipart/form-data">
+    <div class="form-card wide">
+      <input name="title" placeholder="Blog title" value="{{ blog.title if blog else '' }}" required>
+      <textarea name="excerpt" placeholder="Short excerpt">{{ blog.excerpt if blog else '' }}</textarea>
+      <input name="cover_image" placeholder="Cover image URL" value="{{ blog.cover_image if blog else '' }}">
+      <input name="image" type="file" accept="image/*">
+      <select name="status">
+        <option value="draft" {% if blog and blog.status == "draft" %}selected{% endif %}>Draft</option>
+        <option value="published" {% if blog and blog.status == "published" %}selected{% endif %}>Published</option>
+      </select>
+      <textarea class="content-editor" name="content" placeholder="Write HTML or plain blog content">{{ blog.content if blog else '' }}</textarea>
+    </div>
+
+    <div class="form-card wide">
+      <div class="builder-heading">
+        <h2>Drag and drop builder</h2>
+        <button class="button light small" id="add-section" type="button">Add block</button>
+      </div>
+      <div id="section-list">
+        {% for section in sections %}
+          <div class="section-row" draggable="true">
+            <span class="handle">::</span>
+            <select name="section_type[]">
+              <option value="heading" {% if section.type == "heading" %}selected{% endif %}>heading</option>
+              <option value="paragraph" {% if section.type == "paragraph" %}selected{% endif %}>paragraph</option>
+              <option value="image" {% if section.type == "image" %}selected{% endif %}>image</option>
+              <option value="quote" {% if section.type == "quote" %}selected{% endif %}>quote</option>
+            </select>
+            <input name="section_content[]" value="{{ section.content }}" placeholder="Section content or image URL">
+            <button class="button danger small remove-section" type="button">Remove</button>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <button class="button accent" type="submit">Save blog</button>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/builder.js') }}"></script>
+{% endblock %}
